@@ -1,0 +1,11 @@
+const router=require("express").Router();
+const auth=require("../middleware/authMiddleware"),role=require("../middleware/roleMiddleware"),c=require("../controllers/caseController");
+const upload=require("../middleware/uploadMiddleware");
+router.use(auth);
+router.get("/",c.list); router.get("/:id",c.detail);
+router.post("/",role("victim"),upload.single("evidence"),c.create);
+router.patch("/:id/status",role("admin","officer","forensic"),c.updateStatus);
+router.patch("/:id/assign",role("admin"),c.assign);
+router.post("/:id/suspects",role("admin","officer"),c.addSuspect);
+router.post("/:id/updates",role("admin","officer"),c.addUpdate);
+module.exports=router;
